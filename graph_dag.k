@@ -1,7 +1,7 @@
 namespace graph_dag;
 
 import std;
-import .internal.core;
+import .internal.graph_dag_core;
 
 struct DagGraph {
     n:   i64      = 0,
@@ -21,13 +21,13 @@ fn dag_diagnostic(rc: i64) -> const u8[:] {
 }
 
 fn add_edge(g: DagGraph&, u: i64, v: i64) -> bool {
-    if !core::valid_node(g.n, u) || !core::valid_node(g.n, v) { return false; }
+    if !graph_dag_core::valid_node(g.n, u) || !graph_dag_core::valid_node(g.n, v) { return false; }
     g.adj[u * 8 + v] = true;
     return true;
 }
 
 fn reachable(g: DagGraph&, src: i64) -> ReachResult {
-    if !core::valid_node(g.n, src) {
+    if !graph_dag_core::valid_node(g.n, src) {
         return ReachResult { ok: false, rc: 1, count: 0, mask: 0 };
     }
     var vis:  bool[8] = [false; 8];

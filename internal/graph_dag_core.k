@@ -1,4 +1,4 @@
-namespace core;
+namespace graph_dag_core;
 
 import std;
 
