@@ -1,0 +1,7 @@
+namespace core;
+
+import std;
+
+fn valid_node(n: i64, u: i64) -> bool {
+    return n > 0 && n <= 8 && u >= 0 && u < n;
+}
