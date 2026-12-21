@@ -15,18 +15,18 @@ struct ReachResult {
     mask:  i64  = 0,
 }
 
-fn dag_diagnostic(rc: i64) -> const u8[:] {
+inline fn dag_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     return "nonexistent node or invalid graph size";
 }
 
-fn add_edge(g: DagGraph&, u: i64, v: i64) -> bool {
+inline fn add_edge(g: DagGraph&, u: i64, v: i64) -> bool {
     if !graph_dag_core::valid_node(g.n, u) || !graph_dag_core::valid_node(g.n, v) { return false; }
     g.adj[u * 8 + v] = true;
     return true;
 }
 
-fn reachable(g: DagGraph&, src: i64) -> ReachResult {
+inline fn reachable(g: DagGraph&, src: i64) -> ReachResult {
     if !graph_dag_core::valid_node(g.n, src) {
         return ReachResult { ok: false, rc: 1, count: 0, mask: 0 };
     }
@@ -34,20 +34,20 @@ fn reachable(g: DagGraph&, src: i64) -> ReachResult {
     var q:    i64[8]  = [0; 8];
     var head: i64     = 0;
     var tail: i64     = 0;
-    vis[src] = true;
-    q[tail] = src;
+    vis[(src) & 7] = true;
+    q[(tail) & 7] = src;
     tail += 1;
     var cnt:  i64 = 0;
     var mask: i64 = 0;
     while head < tail {
-        let u = q[head];
+        let u = q[(head) & 7];
         head += 1;
         cnt += 1;
         mask = mask | (1 << u);
         for v in 0..g.n {
             if !vis[v] && g.adj[u * 8 + v] {
-                vis[v] = true;
-                q[tail] = v;
+                vis[(v) & 7] = true;
+                q[(tail) & 7] = v;
                 tail += 1;
             }
         }
